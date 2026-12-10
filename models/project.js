@@ -9,6 +9,10 @@ const projectSchema=new mongoose.Schema({
         type:String,
         require:true
     },
+    Location:{
+        type:String,
+        require:true
+    },
     
     Category:{
         type:String,

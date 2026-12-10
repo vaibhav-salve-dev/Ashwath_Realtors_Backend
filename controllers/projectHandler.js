@@ -11,6 +11,7 @@ const getData = async (req, res) => {
 
         const target = await project.create({
             Title: body.Title || body.title,
+            Location: body.Location || body.location || "",
             Category: body.Category || body.category || "residential",
             Status: body.Status || body.status || "in-progress",
             Year: Number(body.Year || body.year) || new Date().getFullYear(),
@@ -47,6 +48,7 @@ const updateData = async (req, res) => {
 
         const updateFields = {
             Title: body.Title || body.title || existingProject.Title,
+            Location: body.Location || body.location || existingProject.Location || "",
             Category: body.Category || body.category || existingProject.Category,
             Status: body.Status || body.status || existingProject.Status,
             Year: Number(body.Year || body.year) || existingProject.Year,
